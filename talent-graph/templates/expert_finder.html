@@ -1,0 +1,75 @@
+{% extends "base.html" %}
+{% block title %}Find an Expert — {{ app_name }}{% endblock %}
+{% block content %}
+
+<h1 class="h4 fw-bold mb-1">Find an Expert</h1>
+<p class="text-muted mb-3">
+  Ranked by skill level, then by how many project colleagues also share the skill
+  (a signal a flat lookup table can't give you).
+</p>
+
+<form class="row g-2 mb-4" method="get" action="/experts">
+  <div class="col-sm-6 col-md-4">
+    <select class="form-select" name="skill" onchange="this.form.submit()">
+      <option value="">Choose a skill…</option>
+      {% for s in all_skills %}
+        <option value="{{ s.name }}" {% if s.name == selected_skill %}selected{% endif %}>{{ s.name }} ({{ s.category }})</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-tg-primary" type="submit">Search</button>
+  </div>
+</form>
+
+{% if not selected_skill %}
+  <div class="tg-card tg-empty-state">
+    <div class="icon">🎯</div>
+    <h5 class="fw-semibold">Choose a skill to get started</h5>
+    <p class="mb-0">Results will show the strongest matches first, with peer-endorsement counts.</p>
+  </div>
+{% elif results|length == 0 %}
+  <div class="tg-card tg-empty-state">
+    <div class="icon">🕳️</div>
+    <h5 class="fw-semibold">No one has "{{ selected_skill }}" yet</h5>
+    <p class="mb-0">Try a different skill, or this could be a genuine skill gap worth flagging.</p>
+  </div>
+{% else %}
+  <div class="tg-card">
+    <table class="table mb-0 align-middle">
+      <thead>
+        <tr class="text-muted small text-uppercase">
+          <th>Person</th>
+          <th>Level</th>
+          <th>Years</th>
+          <th>Peer endorsements</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>
+            <a class="person-link" href="/people/{{ r.id }}">{{ r.name }}</a>
+            <div class="text-muted small">{{ r.title }}</div>
+          </td>
+          <td>
+            {% for i in range(1, 6) %}
+              <span class="tg-level-dot {{ 'filled' if i <= r.level else 'empty' }}"></span>
+            {% endfor %}
+          </td>
+          <td>{{ r.years }}</td>
+          <td>
+            {% if r.peer_endorsements > 0 %}
+              <span class="tg-pill">{{ r.peer_endorsements }} colleague{{ 's' if r.peer_endorsements != 1 else '' }}</span>
+            {% else %}
+              <span class="text-muted small">—</span>
+            {% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+{% endblock %}

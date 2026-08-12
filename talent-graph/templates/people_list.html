@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% block title %}People — {{ app_name }}{% endblock %}
+{% block content %}
+
+<h1 class="h4 fw-bold mb-3">People</h1>
+
+<form class="row g-2 mb-4" method="get" action="/people">
+  <div class="col-sm-8 col-md-5">
+    <input type="text" class="form-control" name="q" value="{{ q }}" placeholder="Search by name or title…">
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-tg-primary" type="submit">Search</button>
+  </div>
+  {% if q %}
+  <div class="col-auto">
+    <a href="/people" class="btn btn-outline-secondary">Clear</a>
+  </div>
+  {% endif %}
+</form>
+
+{% if people|length == 0 %}
+  <div class="tg-card tg-empty-state">
+    <div class="icon">🗂️</div>
+    <h5 class="fw-semibold">No one matches "{{ q }}"</h5>
+    <p class="mb-0">Try a different name, title keyword, or clear the search.</p>
+  </div>
+{% else %}
+  <div class="row g-3">
+    {% for person in people %}
+    <div class="col-md-6 col-lg-4">
+      <div class="tg-card p-3 h-100">
+        <a class="person-link" href="/people/{{ person.id }}">{{ person.name }}</a>
+        <div class="text-muted small">{{ person.title }}</div>
+        <div class="mt-2">
+          {% if person.team %}<span class="tg-pill">{{ person.team }}</span>{% endif %}
+          {% if person.location %}<span class="text-muted small ms-2">{{ person.location }}</span>{% endif %}
+        </div>
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+{% endif %}
+
+{% endblock %}

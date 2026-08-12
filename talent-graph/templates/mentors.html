@@ -1,0 +1,79 @@
+{% extends "base.html" %}
+{% block title %}Find a Mentor — {{ app_name }}{% endblock %}
+{% block content %}
+
+<h1 class="h4 fw-bold mb-1">Find a Mentor</h1>
+<p class="text-muted mb-3">
+  Suggests people with a higher skill level than you, ranked so teammates and
+  project collaborators — people already close to you in the graph — come first.
+</p>
+
+<form class="row g-2 mb-4" method="get" action="/mentors">
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select" name="person_id">
+      <option value="">I am…</option>
+      {% for p in people %}
+        <option value="{{ p.id }}" {% if p.id == person_id %}selected{% endif %}>{{ p.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-sm-5 col-md-4">
+    <select class="form-select" name="skill">
+      <option value="">Skill I want to grow…</option>
+      {% for s in all_skills %}
+        <option value="{{ s.name }}" {% if s.name == skill %}selected{% endif %}>{{ s.name }}</option>
+      {% endfor %}
+    </select>
+  </div>
+  <div class="col-auto">
+    <button class="btn btn-tg-primary" type="submit">Suggest mentors</button>
+  </div>
+</form>
+
+{% if not person_id or not skill %}
+  <div class="tg-card tg-empty-state">
+    <div class="icon">🎓</div>
+    <h5 class="fw-semibold">Pick yourself and a skill</h5>
+    <p class="mb-0">We'll suggest people ahead of you in that skill, closest in the graph first.</p>
+  </div>
+{% elif results|length == 0 %}
+  <div class="tg-card tg-empty-state">
+    <div class="icon">🏆</div>
+    <h5 class="fw-semibold">No one ranks higher than you in this skill</h5>
+    <p class="mb-0">You might already be the go-to person for this — consider mentoring others instead.</p>
+  </div>
+{% else %}
+  <div class="tg-card">
+    <table class="table mb-0 align-middle">
+      <thead>
+        <tr class="text-muted small text-uppercase">
+          <th>Person</th>
+          <th>Level</th>
+          <th>Proximity</th>
+        </tr>
+      </thead>
+      <tbody>
+        {% for r in results %}
+        <tr>
+          <td>
+            <a class="person-link" href="/people/{{ r.id }}">{{ r.name }}</a>
+            <div class="text-muted small">{{ r.title }}</div>
+          </td>
+          <td>
+            {% for i in range(1, 6) %}
+              <span class="tg-level-dot {{ 'filled' if i <= r.level else 'empty' }}"></span>
+            {% endfor %}
+          </td>
+          <td>
+            {% if r.same_team %}<span class="tg-pill me-1">Same team</span>{% endif %}
+            {% if r.shared_project %}<span class="tg-pill">Shared project</span>{% endif %}
+            {% if not r.same_team and not r.shared_project %}<span class="text-muted small">Not yet connected</span>{% endif %}
+          </td>
+        </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+{% endif %}
+
+{% endblock %}

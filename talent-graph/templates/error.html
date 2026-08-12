@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block title %}Something's not right — {{ app_name }}{% endblock %}
+{% block content %}
+
+<div class="tg-card tg-empty-state mx-auto" style="max-width: 560px;">
+  <div class="icon">⚠️</div>
+  <h4 class="fw-semibold mb-2">We couldn't load that</h4>
+  <p class="mb-3">
+    {% if detail and "existent" not in detail and "exist" not in detail %}
+      TalentGraph couldn't reach the CognoDB database. This can happen if the free-tier
+      instance is asleep, the connection details changed, or the network is down.
+    {% else %}
+      {{ detail }}
+    {% endif %}
+  </p>
+  {% if detail %}
+    <p class="text-muted small font-monospace mb-3">{{ detail }}</p>
+  {% endif %}
+  <a href="/" class="btn btn-tg-primary btn-sm">Back to dashboard</a>
+</div>
+
+{% endblock %}

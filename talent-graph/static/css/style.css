@@ -1,0 +1,121 @@
+:root {
+  --tg-ink: #16181d;
+  --tg-primary: #4c3fe0;
+  --tg-primary-dark: #372fb0;
+  --tg-bg: #f6f5fb;
+  --tg-card-border: #e7e5f5;
+  --tg-muted: #6b6f7b;
+}
+
+body {
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  background: var(--tg-bg);
+  color: var(--tg-ink);
+}
+
+.tg-navbar {
+  background: linear-gradient(90deg, var(--tg-primary) 0%, var(--tg-primary-dark) 100%);
+}
+
+.tg-brand-dot {
+  display: inline-block;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #ffffff;
+  margin-right: 8px;
+  box-shadow: 0 0 0 4px rgba(255,255,255,0.25);
+}
+
+.navbar-nav .nav-link {
+  color: rgba(255,255,255,0.85);
+  font-weight: 500;
+}
+.navbar-nav .nav-link.active,
+.navbar-nav .nav-link:hover {
+  color: #ffffff;
+}
+
+.tg-card {
+  background: #fff;
+  border: 1px solid var(--tg-card-border);
+  border-radius: 14px;
+  box-shadow: 0 2px 10px rgba(28, 20, 90, 0.04);
+}
+
+.tg-stat {
+  border-radius: 14px;
+  padding: 1.5rem;
+  background: #fff;
+  border: 1px solid var(--tg-card-border);
+}
+.tg-stat .value {
+  font-size: 2.25rem;
+  font-weight: 700;
+  color: var(--tg-primary-dark);
+}
+.tg-stat .label {
+  color: var(--tg-muted);
+  font-size: 0.9rem;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.tg-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #efecff;
+  color: var(--tg-primary-dark);
+  border-radius: 999px;
+  padding: 0.25rem 0.7rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+}
+
+.tg-level-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  margin-right: 2px;
+}
+.tg-level-dot.filled { background: var(--tg-primary); }
+.tg-level-dot.empty { background: #e2e0f2; }
+
+.tg-empty-state {
+  text-align: center;
+  padding: 3rem 1.5rem;
+  color: var(--tg-muted);
+}
+.tg-empty-state .icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.tg-path-step {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.btn-tg-primary {
+  background: var(--tg-primary);
+  border-color: var(--tg-primary);
+  color: #fff;
+}
+.btn-tg-primary:hover {
+  background: var(--tg-primary-dark);
+  border-color: var(--tg-primary-dark);
+  color: #fff;
+}
+
+a { text-decoration: none; }
+.person-link { color: var(--tg-ink); font-weight: 600; }
+.person-link:hover { color: var(--tg-primary); }
+
+.spinner-border.tg-spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border-width: 2px;
+}

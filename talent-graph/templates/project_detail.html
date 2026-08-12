@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+{% block title %}{{ project.name }} — {{ app_name }}{% endblock %}
+{% block content %}
+
+<div class="tg-card p-4 mb-4">
+  <div class="d-flex justify-content-between align-items-start flex-wrap gap-2">
+    <div>
+      <h1 class="h4 fw-bold mb-1">{{ project.name }}</h1>
+      <div class="text-muted">{{ project.description }}</div>
+      {% if project.team %}<div class="mt-2"><span class="tg-pill">{{ project.team }}</span></div>{% endif %}
+    </div>
+    <span class="badge {{ 'bg-success' if project.status == 'active' else 'bg-secondary' }} align-self-start">
+      {{ project.status }}
+    </span>
+  </div>
+</div>
+
+<div class="row g-3">
+  <div class="col-md-4">
+    <div class="tg-card p-3 h-100">
+      <h6 class="fw-semibold mb-3">Team members</h6>
+      {% if team|length == 0 %}
+        <p class="text-muted small mb-0">No one assigned yet.</p>
+      {% else %}
+        {% for m in team %}
+        <div class="mb-2">
+          <a class="person-link" href="/people/{{ m.id }}">{{ m.name }}</a>
+          <div class="text-muted small">{{ m.role }}</div>
+        </div>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="tg-card p-3 h-100">
+      <h6 class="fw-semibold mb-3">Required skills</h6>
+      {% for s in required_skills %}
+        <span class="tg-pill mb-1 d-inline-block me-1">{{ s.name }}</span>
+      {% endfor %}
+    </div>
+  </div>
+
+  <div class="col-md-4">
+    <div class="tg-card p-3 h-100">
+      <h6 class="fw-semibold mb-3">Skill gaps</h6>
+      {% if gaps|length == 0 %}
+        <p class="text-success small mb-0">✓ No gaps — every required skill is covered by someone on the team.</p>
+      {% else %}
+        <p class="text-muted small">Required, but nobody on the team currently has:</p>
+        {% for g in gaps %}
+          <span class="tg-pill mb-1 d-inline-block me-1" style="background:#ffe9e9;color:#b23838;">{{ g.name }}</span>
+        {% endfor %}
+      {% endif %}
+    </div>
+  </div>
+</div>
+
+{% endblock %}
